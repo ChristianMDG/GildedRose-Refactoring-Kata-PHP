@@ -9,6 +9,8 @@ final class GildedRose
     private const AGED_BRIE = 'Aged Brie';
     private const BACKSTAGE = 'Backstage passes to a TAFKAL80ETC concert';
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+    private const MAX_QUALITY = 50;
+
     /**
      * @param Item[] $items
      */
@@ -23,9 +25,36 @@ final class GildedRose
         }
     }
 
+    private function increaseQuality(Item $item): void
+    {
+        if ($item->quality < self::MAX_QUALITY) {
+            $item->quality++;
+        }
+    }
+
+    private function decreaseQuality(Item $item): void
+    {
+        if ($item->quality > 0) {
+            $item->quality--;
+        }
+    }
+
+    private function updateAgedBrie(Item $item): void
+    {
+        $item->sellIn--;
+        $this->increaseQuality($item);
+        if ($item->sellIn < 0) {
+            $this->increaseQuality($item);
+        }
+    }
+
     private function updateItem(Item $item): void
     {
         if ($item->name === self::SULFURAS) {
+            return;
+        }
+        if ($item->name === self::AGED_BRIE) {
+            $this->updateAgedBrie($item);
             return;
         }
         if ($item->name != self::AGED_BRIE and $item->name != self::BACKSTAGE) {
