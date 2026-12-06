@@ -72,19 +72,14 @@ final class GildedRose
         }
     }
 
+ 
     private function updateItem(Item $item): void
     {
-        if ($item->name === self::SULFURAS) {
-            return;
-        }
-        if ($item->name === self::AGED_BRIE) {
-            $this->updateAgedBrie($item);
-            return;
-        }
-        if ($item->name === self::BACKSTAGE) {
-            $this->updateBackstage($item);
-            return;
-        }
-        $this->updateNormal($item);
+        match ($item->name) {
+            self::SULFURAS => null,
+            self::AGED_BRIE => $this->updateAgedBrie($item),
+            self::BACKSTAGE => $this->updateBackstage($item),
+            default => $this->updateNormal($item),
+        };
     }
-}
+ }
