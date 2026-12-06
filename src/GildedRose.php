@@ -16,7 +16,7 @@ final class GildedRose
         private array $items
     ) {}
 
-       public function updateQuality(): void
+    public function updateQuality(): void
     {
         foreach ($this->items as $item) {
             $this->updateItem($item);
@@ -25,6 +25,9 @@ final class GildedRose
 
     private function updateItem(Item $item): void
     {
+        if ($item->name === self::SULFURAS) {
+            return;
+        }
         if ($item->name != self::AGED_BRIE and $item->name != self::BACKSTAGE) {
             if ($item->quality > 0) {
                 if ($item->name != self::SULFURAS) {
