@@ -48,6 +48,21 @@ final class GildedRose
         }
     }
 
+    private function updateBackstage(Item $item): void
+    {
+        $this->increaseQuality($item);
+        if ($item->sellIn < 11) {
+            $this->increaseQuality($item);
+        }
+        if ($item->sellIn < 6) {
+            $this->increaseQuality($item);
+        }
+        $item->sellIn--;
+        if ($item->sellIn < 0) {
+            $item->quality = 0;
+        }
+    }
+
     private function updateItem(Item $item): void
     {
         if ($item->name === self::SULFURAS) {
@@ -55,6 +70,10 @@ final class GildedRose
         }
         if ($item->name === self::AGED_BRIE) {
             $this->updateAgedBrie($item);
+            return;
+        }
+        if ($item->name === self::BACKSTAGE) {
+            $this->updateBackstage($item);
             return;
         }
         if ($item->name != self::AGED_BRIE and $item->name != self::BACKSTAGE) {
