@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use GildedRose\GildedRose;
-use GildedRose\Item;
 use PHPUnit\Framework\TestCase;
 
 class GildedRoseTest extends TestCase
 {
-    public function testFoo(): void
+    use UpdatesItems;
+
+    public function testNormalItemLosesOneQualityPointPerDay(): void
     {
-        $items = [new Item('foo', 0, 0)];
-        $gildedRose = new GildedRose($items);
-        $gildedRose->updateQuality();
-        $this->assertSame('fixme', $items[0]->name);
+        $item = $this->updateOnce(self::NORMAL, 10, 20);
+
+        $this->assertSame(9, $item->sellIn);
+        $this->assertSame(19, $item->quality);
     }
 }
